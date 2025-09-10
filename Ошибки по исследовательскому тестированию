@@ -1,0 +1,18 @@
+Глава: невозможность зарегистрироваться
+-Пароль должен иметь определенную длину от 8-15 символа (в зависимости от MFA) до 64 символа
+-Должен быть запрет на использование простых паролей
+
+Глава: после регистрации нельзя авторизоваться в приложении
+-При отправке POST-запроса login без email в ответе приходит текст "Wrong password"
+-При отправке POST-запроса login с пустым/неверным email в ответе приходит текст "Cannot update data"
+-При неверном или отсутствующем email/password в ответе должно быть общее сообщение об ошибке и код ответа 400 (Bad Request)
+-Нет защиты от перебора, должно быть определенное количество попыток ввода неверного email/password при авторизации
+
+Глава: после авторизации пользователь не может работать в приложении
+-При попытке списать больше времени, чем есть, в ответе приходит 404 Not Found Route not found, должно быть 200 OK Time added
+-При получении данных о списанном времени возвращается ошибка 422 Unprocessable Entity Cannot update data
+в логах ERROR request{method=GET path=/time_spent/2 version=HTTP/1.1 remote.addr=172.23.0.1:38256}: warp::filters::trace: unable to process request (internal error) status=500 error=Some(Rejection([MethodNotAllowed, MethodNotAllowed, DatabaseQueryError(Database(PgDatabaseError { severity: Error, code: "42703", message: "column \"accound_id\" does not exist", detail: None, hint: Some("Perhaps you meant to reference the column \"time_spent.account_id\"."), position: Some(Original(44)), where: None, schema: None, table: None, column: None, data_type: None, constraint: None, file: Some("parse_relation.c"), line: Some(3720), routine: Some("errorMissingColumn") })), MethodNotAllowed, MethodNotAllowed, MethodNotAllowed, MethodNotAllowed]))
+-При удалении активности, в ответе приходит 404 Not Found Route not found, должно быть 200 OK Activity deleted
+
+Глава: после авторизации пользователь может изменять данные других пользователей
+-Можно без токена получить информацию об активности
